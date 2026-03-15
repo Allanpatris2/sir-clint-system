@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electricity Consumption Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body id="dashboard">
+    <div class="container">
+      <header class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 id="welcome">Hello!</h1>
+            <p class="small">Track your energy usage and monthly expenses in one place.</p>
+          </div>
+          <div style="text-align:right;">
+            <p class="small" style="margin:0;">Today: <span id="current-date"></span></p>
+            <button id="logout-btn" class="btn btn-secondary">Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Quick summary</h2>
+        <div class="grid-2">
+          <div style="padding: 18px; background: rgba(28, 109, 208, 0.08); border-radius: 12px;">
+            <p class="small">Total consumption recorded</p>
+            <h3 id="total-kwh">0</h3>
+            <p class="small">kWh</p>
+          </div>
+          <div style="padding: 18px; background: rgba(28, 109, 208, 0.08); border-radius: 12px;">
+            <p class="small">Total cost recorded</p>
+            <h3 id="total-cost">$0.00</h3>
+            <p class="small">USD</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Add / update a month</h2>
+        <p class="small">If a month already exists, it will be updated with the new values.</p>
+        <div id="dashboard-error" class="alert" style="display:none;"></div>
+        <form id="entry-form">
+          <div class="grid-2">
+            <div>
+              <label for="month">Month</label>
+              <select id="month"></select>
+            </div>
+            <div>
+              <label for="year">Year</label>
+              <select id="year"></select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="kwh">Energy (kWh)</label>
+              <input id="kwh" type="number" step="0.1" min="0" placeholder="e.g., 320" />
+            </div>
+            <div>
+              <label for="cost">Cost (USD)</label>
+              <input id="cost" type="number" step="0.01" min="0" placeholder="e.g., 45.20" />
+            </div>
+          </div>
+          <div class="form-footer">
+            <button class="btn" type="submit">Save month</button>
+            <button class="btn btn-secondary" type="button" onclick="window.location.reload();">Refresh</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Monthly history</h2>
+        <div class="table-wrapper">
+          <table id="history-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>kWh</th>
+                <th>Cost</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="small" style="text-align:center; margin-top:18px;">
+        <p>All data is stored locally in your browser.</p>
+      </footer>
+    </div>
+
+    <script src="../css/app.js"></script>
+  </body>
+</html>
